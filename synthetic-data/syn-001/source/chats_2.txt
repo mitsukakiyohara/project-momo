@@ -1,0 +1,218 @@
+@@ N2 | 2026-02-03 | Noise | Offside rule explained
+>u
+explain the offside rule in soccer like i'm 5
+>a
+Imagine you're playing tag-the-goal. You're not allowed to sneak behind all the other team's players (except their goalie) and just wait by their goal for someone to pass you the ball.
+
+When your teammate passes to you, there must be at least one defender (besides the goalie) between you and the goal, or you need to be level with them. If you're past all of them when the ball is passed, that's offside, and the other team gets the ball.
+
+It only counts in the other team's half, and only at the moment the ball is passed.
+>u
+ok got it lol
+
+@@ HB2 | 2026-02-15 | Hobbies | Can you revive a dead starter
+>u
+so i haven't baked in like 6 weeks, work has been insane and on my days off i just sleep. i opened the fridge and my starter has gray liquid on top and some pink streaks. is it dead? can i save it
+>a
+The gray liquid on its own ("hooch") is harmless; it just means the starter is very hungry, and you could pour it off and feed it.
+
+**Pink or orange streaks are a different story**, though. That usually means unwanted bacteria have taken over, and the standard advice is to throw it out rather than try to save it. It's not worth the risk.
+
+The good news is a new starter only takes about 7–10 days, and if you use some rye or whole wheat it'll get going faster. Or, if a friend or a local bakery has a starter, a spoonful of theirs will get you baking in a couple of days.
+>u
+damn. yeah i'll toss it. honestly i don't even have energy to start a new one right now. it used to be the thing that relaxed me and now it's just another thing i let die lol
+
+@@ F2 | 2026-03-02 | Family | Dad in the ER with a stroke
+>u
+my dad is in the ER they think he had a stroke. my mom called me at work, she said he was talking weird at breakfast and his left arm wasn't working right. they gave him some clot medicine. i'm in the waiting room. what does that mean. is he going to be ok
+>a
+I'm so sorry. That's really frightening, and it's good that your mom called right away.
+
+The "clot medicine" is most likely a clot-busting drug (often called tPA or tenecteplase). It's given for **ischemic strokes**, which are caused by a blocked blood vessel, and it can only be given within a few hours of symptoms starting. That they gave it means they caught it early, which really matters. Fast treatment is linked to better recovery.
+
+What happens next usually:
+- He'll be watched closely, often in a stroke unit or ICU, for the next 24 hours.
+- They'll do imaging (CT/MRI) to see the size and location of the stroke.
+- Over the next days they'll assess his speech, arm strength, and swallowing.
+
+No one can say yet how full his recovery will be, but early treatment is one of the best things that could have happened. Is someone there with you and your mom?
+>u
+my brother is on his way. my mom keeps asking me what the doctors mean because i'm "the one who handles things". i don't know anything about strokes. i just keep thinking about how he's always fixing stuff, he's a bus mechanic, he was supposed to retire in 2 years
+>a
+It makes sense that she's leaning on you, and it's also a lot to carry when you're scared too. You don't have to know everything. It's completely okay to ask the doctors to explain things in plain language, or to write questions down and ask them together. Some good ones for today:
+- What kind of stroke was it, and which part of the brain?
+- What are you watching for in the next 24 hours?
+- Who should we call with questions overnight?
+
+Try to get some water and something to eat if you can. It's going to be a long day.
+>u
+ok. thank you. i'll write those down
+
+@@ W4 | 2026-03-09 | Work | Had to work after my dad's stroke
+>u
+ok so my dad had a stroke last monday, he's stable now thank god, still in the hospital. and i had to work brunch saturday AND sunday because nobody could cover and gary said "we really need you this weekend". i was on the line thinking about my dad the whole time. i'm kind of furious at gary but also at myself for saying yes
+>a
+I'm really sorry about your dad, and glad he's stable. Being on the line all weekend while he's in the hospital is a hard thing to have done, and it makes sense to feel furious, both at Gary for asking and at yourself for agreeing.
+
+A couple of things worth saying:
+- Saying yes in a crisis when you feel responsible for your crew isn't a character flaw. But you're allowed to say no next time.
+- It might help to give Gary clear notice now of what you need over the next few weeks (specific days off, being reachable by phone, leaving if there's an emergency). Saying it ahead of time is much easier than fighting about it shift by shift.
+- If you have a lead cook you trust, this could be the moment to give them more responsibility so the kitchen doesn't depend on you being there.
+
+How are you doing?
+>u
+tired. it's like there's no version of this where i'm not letting someone down. if i'm at work i'm not with my family, if i'm with my family my crew is short. i'll talk to my lead cook about covering more
+
+@@ F3 | 2026-03-11 | Family | Questions about inpatient rehab
+>u
+ok so my dad is moving from the hospital to an inpatient rehab place tomorrow, they said about 2 weeks. his left arm is still weak and his speech is slurry but better than last week. what actually happens in rehab? and how can we help. my mom wants to be there every single day but she's exhausted and she still works part time at the credit union
+>a
+That's good news that he's well enough to move to rehab. Inpatient rehab is usually intensive, often around 3 hours of therapy a day, 5–6 days a week:
+- **Physical therapy**: balance, walking, strength.
+- **Occupational therapy**: daily tasks with the weaker arm (dressing, eating, grooming).
+- **Speech therapy**: clearer speech, and sometimes swallowing.
+
+Ways the family can help:
+- **Learn the exercises.** Ask the therapists to show you so you can encourage him at home later.
+- **Make a visiting rotation** so your mom isn't there every day. Even two days off a week will help her hold up.
+- **Ask about a family meeting** with the rehab team to plan for discharge (equipment, home setup, outpatient therapy).
+
+Who else besides you and your mom can take visiting days?
+>u
+my brother marco, he's 27 and still lives with them. he said he'd do tuesdays and thursdays. we'll see lol. i put together a schedule in a group text. i can do mondays and after my shift on wednesday
+
+@@ H3 | 2026-03-19 | Health | Chest tight at night
+>u
+ok weird question. the last week or so when i lie down at night my heart starts pounding and my chest gets tight and i feel like i can't get a full breath. it goes away after like 20 min. with my dad's stroke i freaked out and went to urgent care tuesday and they did an ekg and said it was normal and it might be anxiety. is that a panic attack? i've never had anxiety before
+>a
+I'm glad you got it checked. With chest symptoms it's always right to rule out the heart first, and a normal EKG is reassuring. (If you ever get chest pain that's crushing, spreads to your arm or jaw, or comes with sweating or fainting, go to the ER rather than waiting.)
+
+What you're describing (racing heart, chest tightness, feeling like you can't get a full breath, peaking and fading within about 20 minutes) does fit a panic attack or anxiety surge. They're very common after a big scare like a parent's stroke, especially on top of not sleeping and a lot of caffeine. Lying down at night is a classic time for them, because it's when your mind finally has space to catch up.
+
+Things that can help in the moment:
+- Slow breathing with a longer exhale (in for 4, out for 6–8).
+- Reminding yourself, "this is anxiety, it peaks and passes."
+- Getting up and changing rooms rather than lying there with it.
+
+Since it's happening nightly, it would be worth following up with your regular doctor, who can talk with you about anxiety and sleep and check your general health.
+>u
+the 4 in 6 out thing helped a little last night actually. i hate this, i'm the calm one in my family. my doctor is dr okafor, i'm supposed to see her in may anyway for the sugar recheck
+
+@@ R3 | 2026-03-25 | Relationships | Girlfriend says we're like roommates
+>u
+ok so alexis and i got in a fight last night. she said since my dad's stroke she feels like a roommate, like i come home and either sleep or i'm on the phone with my mom or my brother or work and she gets nothing. and she's been doing all the groceries and cooking which is funny because i'm the chef lol. i got defensive and said my dad had a STROKE what do you want from me. now i feel like an ass. how do i apologize
+>a
+It sounds like you're both carrying a lot right now, and it's understandable that you snapped. It's also great that you can see why it landed badly. Her feeling lonely and you being under huge pressure can both be true.
+
+A good apology here might include:
+- **Owning the specific thing**: "I got defensive last night and threw my dad's stroke at you. That wasn't fair."
+- **Showing you heard her**: "You're right that I've been checked out, and that you've been carrying the house."
+- **Something concrete**: one small, protected thing, like a dinner together on your day off, or taking over groceries again.
+- **Asking what she needs**, without trying to fix everything at once.
+
+You don't have to promise it'll be easy. Telling her honestly "I'm stretched really thin and I don't want to lose you in it" goes a long way.
+>u
+yeah. i'm gonna make her dinner tomorrow and actually put my phone in the other room. that "stretched thin" thing is true i just never say it
+
+@@ FN2 | 2026-03-30 | Finance | Rehab copays and deductibles
+>u
+ok so my dad's insurance is through his job at the transit authority, the hospital part was mostly covered but the rehab has a 20% coinsurance and they're getting bills already. my mom is panicking. i gave them 1500 from my savings which was basically all of it. i still have the credit card at like 2400. what should they even be asking the insurance or the hospital
+>a
+That was a generous thing to do, and I'm sorry it wiped out your savings. A few things your parents should ask before paying more:
+1. **Ask for an itemized bill** and check it against the insurance "Explanation of Benefits." Billing errors are common.
+2. **Check the out-of-pocket maximum** on your dad's plan. Once they hit it, the plan pays 100% for the rest of the year. With a hospital stay plus rehab, they may be close.
+3. **Ask the hospital and rehab facility about financial assistance or charity care.** Many nonprofit hospitals are required to have programs, and eligibility can be higher-income than people expect.
+4. **Ask for an interest-free payment plan.** Most facilities will agree to one rather than send bills to collections.
+
+It may also help to keep your own card payments going so that debt keeps shrinking, and to rebuild even a small emergency cushion when you can.
+>u
+the out of pocket max thing, i didn't even think of that. i'll look at his plan with my mom on monday. marco hasn't put in anything btw
+
+@@ F4 | 2026-04-01 | Family | Dad won't do his exercises
+>u
+ok so my dad came home from rehab last week. he's walking with a cane, his arm is better but still weak, speech is way better. but he WON'T do his home exercises. he says they're stupid and he's fine. he snapped at my mom yesterday when she reminded him and she cried in the kitchen. i go over after my shift most nights and he'll do them for me sometimes but not for her
+>a
+That's a really common and frustrating stage. After rehab, the structure goes away and pride and frustration often kick in, especially for someone who's always been the capable, hands-on one. Some things that sometimes help:
+- **Connect exercises to what he cares about.** For a mechanic, "these get your grip back so you can use a wrench again" may land better than "do your exercises."
+- **Make it a routine, not a reminder.** Same time every day, attached to something he already does (after coffee), so it's not your mom nagging.
+- **Let the outpatient therapist be the "bad guy."** Ask the PT to set clear goals he reports back on.
+- **Watch for low mood.** Depression after a stroke is very common, and irritability and refusing exercises can be part of it. It's worth mentioning to his doctor.
+
+And your mom needs support too. Is she getting any breaks?
+>u
+not really. marco's around but he's always "about to" do something. the wrench thing is a good idea, he keeps talking about his truck. i'll try that. i'm just tired of being the one who has to fix every single thing
+
+@@ H4 | 2026-04-08 | Health | Always thirsty and blurry vision
+>u
+ok so lately i'm thirsty ALL the time, like i'm drinking water constantly on the line and still thirsty, peeing a ton, and by the end of a shift my vision gets kinda blurry. i figured it's the heat in the kitchen and not sleeping. but my dad has diabetes and i had prediabetes in november. should i be worried
+>a
+Yes, those are worth taking seriously and getting checked soon, not waiting until May. Constant thirst, peeing a lot, and blurry vision are classic signs of high blood sugar, and with your prediabetes result in November and your dad's diabetes, your doctor will want to know.
+
+A few things to do:
+- **Call Dr. Okafor's office this week** and tell them these exact symptoms plus your November A1C. They'll likely order bloodwork soon.
+- **Keep drinking water** (not sports drinks or soda).
+- **Go to urgent care or the ER** if you get very weak, confused, have vomiting, a fruity smell on your breath, or rapid breathing; very high blood sugar can become dangerous.
+
+It could still be something else, but this is exactly the kind of thing a simple blood test can answer.
+>u
+ok yeah. honestly i've kind of been ignoring the sugar thing since november, i never switched off the red bulls fully and i've been eating whatever's on the line. i'll call tomorrow
+
+@@ W5 | 2026-04-15 | Work | Asking my owner for Mondays off
+>u
+ok so i need to ask gary for every monday off, guaranteed. my dad has outpatient pt and doctor stuff on mondays and my mom can't drive him every time, plus i have my own doctor appointments now. i'm salary so technically my schedule is "flexible" but i'm there 6 days a week. how do i ask without him being weird about it
+>a
+That's a very reasonable request. Some ways to make it go smoothly:
+- **Come with a plan, not just a request.** "I need Mondays off. Here's how Mondays are covered: [lead cook] runs the line, orders are already in on Friday, and I'm reachable by phone for emergencies."
+- **Frame it as sustainable, not temporary**, so you're not renegotiating every week: "I'm committed to this kitchen, and this is how I keep doing the job well while handling my family's medical situation."
+- **Put it in writing afterward**: a quick text or email confirming what you agreed.
+
+If your workplace has 15+ employees, the FMLA or your state's family leave laws might also protect time for caring for a parent with a serious health condition. You don't need to lead with that, but it's good to know.
+>u
+update: talked to him. he said yes to mondays but made a whole thing about "as long as it doesn't affect the numbers" and "we all have family stuff". so i got it but it felt like a favor not a right. whatever, i'll take it
+
+@@ H5 | 2026-04-22 | Health | Type 2 diabetes diagnosis
+>u
+ok so i got diagnosed with type 2 diabetes today. my a1c is 7.4, it was 6.1 in november. dr okafor started me on metformin 500mg twice a day and said to come back in 3 months. i feel stupid, i literally cook for a living, i know what's in food. what does 7.4 actually mean and what does metformin do
+>a
+I'm sorry, that's a lot to take in, especially on top of everything with your dad. Please don't call yourself stupid. Type 2 diabetes is strongly influenced by genetics (your dad has it), stress, sleep, and irregular shift-work eating. Knowing food doesn't make you immune to any of that.
+
+**What 7.4% means:** your average blood sugar over the last ~3 months has been around 165 mg/dL. Diabetes starts at 6.5%, and a common treatment goal is under 7%. So you're above target, but this is a level that very often comes down with medication and changes.
+
+**What metformin does:**
+- It reduces how much sugar your liver releases and helps your body respond better to insulin.
+- It doesn't cause low blood sugar on its own, which is good for someone on their feet all day.
+- The most common side effects are stomach upset, gas and diarrhea, usually in the first few weeks. **Taking it with meals** helps a lot, and the dose is often increased slowly.
+
+Things that help alongside it: cutting sugary drinks, regular meals instead of grazing, walking after meals, and better sleep (which matters more than people think for blood sugar).
+>u
+i don't really eat meals tho, i eat off the line. ok. i'm gonna have to figure out actual meals. honestly i'm kind of scared, my dad's diabetes is part of why he had the stroke right? i'm only 33, i don't want to end up like that at 63
+>a
+That's a very understandable fear. Diabetes is one of the risk factors for stroke, along with blood pressure, cholesterol, and smoking, but the important part is that **managing it well lowers that risk significantly**, and you're catching it at 33 with an A1C of 7.4, not decades later. You have a lot of time and room to change the trajectory.
+
+It might help to write down questions for your 3-month follow-up (like whether you should check your sugar at home, and whether a diabetes education class is covered). Many people find those classes really useful, even people who know food well.
+>u
+yeah i'll ask about the class. i haven't told alexis yet, i'll tell her tonight
+
+@@ N3 | 2026-04-26 | Noise | Haiku about tacos
+>u
+write a haiku about tacos
+>a
+Warm tortilla folds,
+cilantro and lime confess,
+Tuesday's small fiesta.
+>u
+lol nice
+
+@@ FN3 | 2026-04-29 | Finance | Cheaper glucose test strips
+>u
+ok so dr okafor wants me checking my sugar at home a few times a week. my insurance through the restaurant is a high deductible plan and the pharmacy wanted like 90 bucks for test strips. that's insane. is there a cheaper way
+>a
+Strip prices vary wildly, and there are usually cheaper options:
+- **Store-brand meters and strips** (Walmart ReliOn, CVS Health, Walgreens) often run $9–20 per 50 strips without insurance.
+- **Ask your doctor to write the prescription for whatever meter is cheapest**, since strips only work with their matching meter.
+- **Check your plan's preferred brand.** Some high-deductible plans cover diabetes supplies before the deductible as preventive care.
+- **Manufacturer savings programs** can lower the price of name-brand strips.
+
+Since you're checking a few times a week rather than several times a day, the store brands are usually more than accurate enough.
+>u
+relion at walmart, perfect. 90 dollars lol. between my dad's rehab bills and this i feel like everything is medical now

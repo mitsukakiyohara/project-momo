@@ -1,0 +1,83 @@
+{
+  "user_id": "syn-001",
+  "topic_groups_basis": "sessions",
+  "topics": [
+    {
+      "topic": "Health",
+      "is_medical": true,
+      "topic_group": 21,
+      "sessions": 10,
+      "stages": 10,
+      "first_stage_date": "2025-11-06",
+      "last_stage_date": "2026-09-22",
+      "covers": "prediabetes -> type 2 diabetes, metformin side effects, blood sugar, anxiety with night panic and insomnia, therapy",
+      "journey_summary": "You brushed off a prediabetes result until you were diagnosed with type 2 diabetes, and you developed anxiety with night panic and insomnia after your dad's stroke; with extended-release metformin, walking, cutting energy drinks and therapy you brought your A1C down to 6.6 and sleep better, but stress still knocks your sugars and sleep off track."
+    },
+    {
+      "topic": "Work",
+      "is_medical": false,
+      "topic_group": 21,
+      "sessions": 10,
+      "stages": 10,
+      "first_stage_date": "2025-11-04",
+      "last_stage_date": "2026-10-02",
+      "covers": "sous chef -> kitchen manager at a brunch restaurant, staffing and burnout, owner Gary, leaving for a community college culinary instructor job",
+      "journey_summary": "You moved up from sous chef to kitchen manager at a brunch restaurant, burned out on 60-70 hour weeks under an owner focused on labor costs, and after weighing loyalty to your crew against your health and family, left to teach culinary arts at a community college, which feels like the right call."
+    },
+    {
+      "topic": "Family",
+      "is_medical": false,
+      "topic_group": 17,
+      "sessions": 8,
+      "stages": 8,
+      "first_stage_date": "2025-12-10",
+      "last_stage_date": "2026-09-14",
+      "covers": "dad's stroke and recovery, caregiving with mom, conflict and repair with younger brother Marco",
+      "journey_summary": "Your dad's stroke made you the family's go-to caregiver while your younger brother Marco held back, and after months of exhaustion and conflict Marco stepped up and your dad recovered enough to drive again and toast both of you at his birthday."
+    },
+    {
+      "topic": "Relationships",
+      "is_medical": false,
+      "topic_group": 17,
+      "sessions": 8,
+      "stages": 7,
+      "first_stage_date": "2025-11-17",
+      "last_stage_date": "2026-09-20",
+      "covers": "girlfriend Alexis (moving in, drifting apart, reconnecting, money and marriage), best friend Dev's wedding",
+      "journey_summary": "You moved in with your girlfriend Alexis and drifted into feeling like roommates as work and your dad's stroke took over, grew close again by opening up to her and through your best friend Dev's wedding, and are now working through money worries about your future together."
+    },
+    {
+      "topic": "Finance",
+      "is_medical": false,
+      "topic_group": 13,
+      "sessions": 6,
+      "stages": 6,
+      "first_stage_date": "2025-12-02",
+      "last_stage_date": "2026-09-09",
+      "covers": "credit card payoff, parents' medical bills, diabetes costs, loan to Marco, comparing job offers, emergency fund",
+      "journey_summary": "You have juggled credit card debt, your dad's medical bills, your own diabetes costs and a loan to your brother, and you are now paying the card off and starting an emergency fund on a lower salary with better benefits."
+    },
+    {
+      "topic": "Hobbies",
+      "is_medical": false,
+      "topic_group": 11,
+      "sessions": 5,
+      "stages": 5,
+      "first_stage_date": "2025-11-29",
+      "last_stage_date": "2026-09-06",
+      "covers": "sourdough baking (lost and rebuilt, adapted for diabetes), fishing with dad and brother",
+      "journey_summary": "Baking sourdough and fishing with your dad were how you unwound, and after dropping them in your hardest months you rebuilt both, adapting your bread for your diabetes and turning fishing into time with your dad and brother."
+    }
+  ],
+  "noise_sessions": {
+    "count": 5,
+    "note": "Task-only chats with nothing about the user's life; the pipeline should route them to Noise.",
+    "files": [
+      "2025-12-15_Baking_soda_vs_baking_powder.md",
+      "2026-02-03_Offside_rule_explained.md",
+      "2026-04-26_Haiku_about_tacos.md",
+      "2026-06-29_Ounces_in_a_liter.md",
+      "2026-08-20_Summarize_a_heat_wave_article.md"
+    ]
+  }
+}

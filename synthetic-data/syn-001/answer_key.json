@@ -1,0 +1,348 @@
+{
+  "user_id": "syn-001",
+  "session_topics": {
+    "2025-11-04_Prep_list_for_Saturday_brunch.md": "Work",
+    "2025-11-06_What_does_prediabetes_mean.md": "Health",
+    "2025-11-17_Moving_in_with_my_girlfriend.md": "Relationships",
+    "2025-11-24_First_week_as_kitchen_manager.md": "Work",
+    "2025-11-29_Sourdough_starter_not_rising.md": "Hobbies",
+    "2025-12-02_Budget_to_pay_off_credit_card.md": "Finance",
+    "2025-12-10_Christmas_Eve_dinner_for_14.md": "Family",
+    "2025-12-15_Baking_soda_vs_baking_powder.md": "Noise",
+    "2026-01-08_Living_together_schedule_clash.md": "Relationships",
+    "2026-01-14_Can't_sleep_after_closing_shifts.md": "Health",
+    "2026-01-20_Two_line_cooks_quit.md": "Work",
+    "2026-02-03_Offside_rule_explained.md": "Noise",
+    "2026-02-15_Can_you_revive_a_dead_starter.md": "Hobbies",
+    "2026-03-02_Dad_in_the_ER_with_a_stroke.md": "Family",
+    "2026-03-09_Had_to_work_after_my_dad's_stroke.md": "Work",
+    "2026-03-11_Questions_about_inpatient_rehab.md": "Family",
+    "2026-03-19_Chest_tight_at_night.md": "Health",
+    "2026-03-25_Girlfriend_says_we're_like_roommates.md": "Relationships",
+    "2026-03-30_Rehab_copays_and_deductibles.md": "Finance",
+    "2026-04-01_Dad_won't_do_his_exercises.md": "Family",
+    "2026-04-08_Always_thirsty_and_blurry_vision.md": "Health",
+    "2026-04-15_Asking_my_owner_for_Mondays_off.md": "Work",
+    "2026-04-22_Type_2_diabetes_diagnosis.md": "Health",
+    "2026-04-26_Haiku_about_tacos.md": "Noise",
+    "2026-04-29_Cheaper_glucose_test_strips.md": "Finance",
+    "2026-05-05_Best_man_for_my_best_friend.md": "Relationships",
+    "2026-05-12_Metformin_stomach_problems.md": "Health",
+    "2026-05-20_Fight_with_my_brother.md": "Family",
+    "2026-05-27_Lent_my_brother_money.md": "Finance",
+    "2026-06-03_First_therapy_session.md": "Health",
+    "2026-06-10_Culinary_instructor_job_posting.md": "Work",
+    "2026-06-17_Real_talk_with_Alexis.md": "Relationships",
+    "2026-06-24_Dad_wants_to_drive_again.md": "Family",
+    "2026-06-29_Ounces_in_a_liter.md": "Noise",
+    "2026-07-08_Took_my_dad_fishing.md": "Hobbies",
+    "2026-07-15_Blood_sugar_numbers.md": "Health",
+    "2026-07-22_Teaching_demo_interview.md": "Work",
+    "2026-07-29_Rye_sourdough_for_blood_sugar.md": "Hobbies",
+    "2026-08-05_My_brother_is_driving_dad_to_PT.md": "Family",
+    "2026-08-12_Job_offer_pros_and_cons.md": "Work",
+    "2026-08-14_Comparing_two_job_offers.md": "Finance",
+    "2026-08-18_Best_man_speech_help.md": "Relationships",
+    "2026-08-20_Summarize_a_heat_wave_article.md": "Noise",
+    "2026-08-26_My_A1C_went_down.md": "Health",
+    "2026-08-31_Dev's_wedding.md": "Relationships",
+    "2026-09-02_Gave_my_notice.md": "Work",
+    "2026-09-06_Planning_a_fall_fishing_trip.md": "Hobbies",
+    "2026-09-09_Budget_for_the_pay_cut.md": "Finance",
+    "2026-09-14_Dad's_birthday_dinner.md": "Family",
+    "2026-09-20_Money_argument_with_Alexis.md": "Relationships",
+    "2026-09-22_Bad_week,_sugars_creeping_up.md": "Health",
+    "2026-10-02_First_week_at_the_college.md": "Work"
+  },
+  "stage_sources": {
+    "Work": [
+      {
+        "stage": "You are a sous chef at a busy brunch restaurant who has been cooking on the line for 11 years, and your owner has offered you the kitchen manager job, which excites you but makes you nervous about ordering, payroll and scheduling.",
+        "sessions": [
+          "2025-11-04_Prep_list_for_Saturday_brunch.md"
+        ]
+      },
+      {
+        "stage": "You took the salaried kitchen manager job at $58k and are already working about 60 hours a week, learning ordering and scheduling and writing up staff for the first time.",
+        "sessions": [
+          "2025-11-24_First_week_as_kitchen_manager.md"
+        ]
+      },
+      {
+        "stage": "When two line cooks quit, you covered the line on top of managing and worked 72 hours in a week, while your owner Gary focused on keeping labor costs down.",
+        "sessions": [
+          "2026-01-20_Two_line_cooks_quit.md"
+        ]
+      },
+      {
+        "stage": "The weekend after your dad's stroke you worked both brunch shifts because no one could cover, and you felt angry at Gary and at yourself for saying yes.",
+        "sessions": [
+          "2026-03-09_Had_to_work_after_my_dad's_stroke.md"
+        ]
+      },
+      {
+        "stage": "You asked Gary for every Monday off to handle your dad's appointments and your own, and he agreed, but in a way that made it feel like a favor rather than a right.",
+        "sessions": [
+          "2026-04-15_Asking_my_owner_for_Mondays_off.md"
+        ]
+      },
+      {
+        "stage": "A former chef told you about a culinary arts instructor job at a community college with daytime hours, benefits and a pension but lower pay, and you are tempted but worried about leaving your crew and feeling like you couldn't hack it.",
+        "sessions": [
+          "2026-06-10_Culinary_instructor_job_posting.md"
+        ]
+      },
+      {
+        "stage": "You interviewed at the community college and taught a knife skills demo, and once you started teaching you forgot your nerves.",
+        "sessions": [
+          "2026-07-22_Teaching_demo_interview.md"
+        ]
+      },
+      {
+        "stage": "The college offered you the instructor job at $52k with weekends off, and although you are torn about leaving your crew and your identity as a restaurant cook, your gut says to take it.",
+        "sessions": [
+          "2026-08-12_Job_offer_pros_and_cons.md"
+        ]
+      },
+      {
+        "stage": "You gave Gary three weeks' notice and offered to train your lead cook Jesse to replace you, and Gary's guilt-tripping left you wondering if you made a mistake.",
+        "sessions": [
+          "2026-09-02_Gave_my_notice.md"
+        ]
+      },
+      {
+        "stage": "You finished your first week teaching intro to culinary fundamentals to 18 students, and although you miss the rush of service, you are sleeping more and feel the move was the right call.",
+        "sessions": [
+          "2026-10-02_First_week_at_the_college.md"
+        ]
+      }
+    ],
+    "Health": [
+      {
+        "stage": "You went to a doctor for the first time in years and learned you have prediabetes with an A1C of 6.1, but with your irregular kitchen meals and energy drinks you feel you still have time and don't take it very seriously.",
+        "sessions": [
+          "2025-11-06_What_does_prediabetes_mean.md"
+        ]
+      },
+      {
+        "stage": "You can't sleep after closing shifts because your mind races about work, and you are drinking several energy drinks a day to get through brunch on very little sleep.",
+        "sessions": [
+          "2026-01-14_Can't_sleep_after_closing_shifts.md"
+        ]
+      },
+      {
+        "stage": "After your dad's stroke you started having nightly episodes of a pounding heart and chest tightness, and when urgent care found a normal EKG and suggested anxiety, you began to wonder if you are having panic attacks.",
+        "sessions": [
+          "2026-03-19_Chest_tight_at_night.md"
+        ]
+      },
+      {
+        "stage": "You are constantly thirsty, urinating a lot and getting blurry vision at the end of shifts, and you realize you have been ignoring your prediabetes since November.",
+        "sessions": [
+          "2026-04-08_Always_thirsty_and_blurry_vision.md"
+        ]
+      },
+      {
+        "stage": "You were diagnosed with type 2 diabetes with an A1C of 7.4 and started metformin, and you feel ashamed as a chef and scared of ending up like your dad.",
+        "sessions": [
+          "2026-04-22_Type_2_diabetes_diagnosis.md"
+        ]
+      },
+      {
+        "stage": "Metformin gave you cramps and diarrhea during service, so your doctor switched you to extended-release metformin with dinner and referred you to a therapist after you told her about your nighttime panic.",
+        "sessions": [
+          "2026-05-12_Metformin_stomach_problems.md"
+        ]
+      },
+      {
+        "stage": "You started weekly video therapy with a therapist named Renee, who said your constant worry, night panic and poor sleep sound like generalized anxiety, and you began worry-writing and a sleep restriction plan.",
+        "sessions": [
+          "2026-06-03_First_therapy_session.md"
+        ]
+      },
+      {
+        "stage": "The extended-release metformin no longer bothers your stomach, and walking after shifts and swapping energy drinks for cold brew and seltzer brought your morning sugars from the 160s down to the 120s, though you still sleep badly after closing shifts.",
+        "sessions": [
+          "2026-07-15_Blood_sugar_numbers.md"
+        ]
+      },
+      {
+        "stage": "Your A1C dropped to 6.6, which left you proud and emotional, and you are sleeping about six hours a night instead of four, but you worry about keeping it up through the wedding and a new job.",
+        "sessions": [
+          "2026-08-26_My_A1C_went_down.md"
+        ]
+      },
+      {
+        "stage": "During your last stressful week at the restaurant you skipped walks, ate off the line, saw morning sugars in the 140s and 150s and had your first night panic episode in two months, and you fear you are undoing your progress.",
+        "sessions": [
+          "2026-09-22_Bad_week,_sugars_creeping_up.md"
+        ]
+      }
+    ],
+    "Relationships": [
+      {
+        "stage": "You and your girlfriend Alexis, a second grade teacher you have dated for two years, are about to move in together, and you worry your restaurant hours will make you the partner who is never home, the way your dad was.",
+        "sessions": [
+          "2025-11-17_Moving_in_with_my_girlfriend.md"
+        ]
+      },
+      {
+        "stage": "Living with Alexis is mostly good, but your 5am departures wake her and she feels like you are still at work when you are on your phone at home.",
+        "sessions": [
+          "2026-01-08_Living_together_schedule_clash.md"
+        ]
+      },
+      {
+        "stage": "After your dad's stroke Alexis said she feels like a roommate, you got defensive, and then you wanted to apologize and admit that you are stretched thin.",
+        "sessions": [
+          "2026-03-25_Girlfriend_says_we're_like_roommates.md"
+        ]
+      },
+      {
+        "stage": "Your best friend since freshman year of high school, Dev, asked you to be best man at his August wedding, which honors you but worries you because of the speech, the cost of the bachelor trip and your lack of weekends off.",
+        "sessions": [
+          "2026-05-05_Best_man_for_my_best_friend.md"
+        ]
+      },
+      {
+        "stage": "In a long talk Alexis told you the hardest part is how you shut down and keep things from her, you explained that you grew up handling things alone, and you agreed on phone-free Sunday nights.",
+        "sessions": [
+          "2026-06-17_Real_talk_with_Alexis.md"
+        ]
+      },
+      {
+        "stage": "You wrote a best man speech for Dev and Priya and gave it at their wedding with shaking hands to a great reaction, and dancing all night with Alexis made you feel close to her again.",
+        "sessions": [
+          "2026-08-18_Best_man_speech_help.md",
+          "2026-08-31_Dev's_wedding.md"
+        ]
+      },
+      {
+        "stage": "When Alexis brought up saving for a house and hinted at a ring, you went quiet out of shame about money, she took it as doubt about marrying her, and you want her to know you do want to marry her but want your finances in order first.",
+        "sessions": [
+          "2026-09-20_Money_argument_with_Alexis.md"
+        ]
+      }
+    ],
+    "Hobbies": [
+      {
+        "stage": "Baking sourdough on your days off is the one thing that turns your brain off after a week in the kitchen, and you are troubleshooting a sluggish starter.",
+        "sessions": [
+          "2025-11-29_Sourdough_starter_not_rising.md"
+        ]
+      },
+      {
+        "stage": "You had not baked in six weeks because of work, had to throw out your spoiled starter, and felt like your one relaxing hobby was another thing you had let die.",
+        "sessions": [
+          "2026-02-15_Can_you_revive_a_dead_starter.md"
+        ]
+      },
+      {
+        "stage": "You took your dad fishing for the first time since his stroke, set up his rod so he could reel one-handed, and decided to make it a regular trip every other Monday.",
+        "sessions": [
+          "2026-07-08_Took_my_dad_fishing.md"
+        ]
+      },
+      {
+        "stage": "You started a new starter and are baking rye sourdough suited to your diabetes, checking your blood sugar after eating it and sharing loaves with your parents.",
+        "sessions": [
+          "2026-07-29_Rye_sourdough_for_blood_sugar.md"
+        ]
+      },
+      {
+        "stage": "With weekends off coming, you are planning an October lake trip with your dad and Marco, the first time the three of you will fish together in over a decade.",
+        "sessions": [
+          "2026-09-06_Planning_a_fall_fishing_trip.md"
+        ]
+      }
+    ],
+    "Finance": [
+      {
+        "stage": "You have about $3,800 on a 27% credit card from a car repair and want to pay it off on your new $58k salary, but budgets never stick for you and you sometimes send your parents money.",
+        "sessions": [
+          "2025-12-02_Budget_to_pay_off_credit_card.md"
+        ]
+      },
+      {
+        "stage": "You gave your parents $1,500, nearly all your savings, for your dad's rehab bills while your card was still around $2,400 and your brother contributed nothing.",
+        "sessions": [
+          "2026-03-30_Rehab_copays_and_deductibles.md"
+        ]
+      },
+      {
+        "stage": "Your high-deductible insurance made diabetes test strips expensive, and it feels like everything in your life has become medical bills.",
+        "sessions": [
+          "2026-04-29_Cheaper_glucose_test_strips.md"
+        ]
+      },
+      {
+        "stage": "You lent Marco $400 that he has not paid back, and with your savings near zero you plan to ask for $100 a payday once things are better between you and to stop lending money.",
+        "sessions": [
+          "2026-05-27_Lent_my_brother_money.md"
+        ]
+      },
+      {
+        "stage": "You compared the college offer with your current job and found you would have about $460 less a month to spend but much better insurance and a pension, which convinced you to take it.",
+        "sessions": [
+          "2026-08-14_Comparing_two_job_offers.md"
+        ]
+      },
+      {
+        "stage": "You paid your card down from $3,800 to $900, Marco has paid back half his loan, and you made a budget for your lower salary to clear the card by November and start your first emergency fund.",
+        "sessions": [
+          "2026-09-09_Budget_for_the_pay_cut.md"
+        ]
+      }
+    ],
+    "Family": [
+      {
+        "stage": "Every Christmas Eve you cook for your whole family of about 14, planning around your diabetic 63-year-old dad, your mom who tries to do everything, and your younger brother Marco, whom you can't count on to help.",
+        "sessions": [
+          "2025-12-10_Christmas_Eve_dinner_for_14.md"
+        ]
+      },
+      {
+        "stage": "Your dad had a stroke that affected his speech and left arm and was given clot-busting medicine, and you sat scared in the ER while your mom leaned on you as the one who handles things.",
+        "sessions": [
+          "2026-03-02_Dad_in_the_ER_with_a_stroke.md"
+        ]
+      },
+      {
+        "stage": "Your dad moved to inpatient rehab, and you set up a visiting schedule in a group text so your exhausted mom would not go every day, unsure whether Marco would show up for his days.",
+        "sessions": [
+          "2026-03-11_Questions_about_inpatient_rehab.md"
+        ]
+      },
+      {
+        "stage": "Your dad came home walking with a cane but refuses his home exercises and snaps at your mom, so you go over most nights after work and are tired of being the one who has to fix everything.",
+        "sessions": [
+          "2026-04-01_Dad_won't_do_his_exercises.md"
+        ]
+      },
+      {
+        "stage": "You blew up at Marco for not helping with your dad, and his reply that you are never there and just throw money at things stung because part of it felt true.",
+        "sessions": [
+          "2026-05-20_Fight_with_my_brother.md"
+        ]
+      },
+      {
+        "stage": "Your dad wants to drive again before his neurologist has cleared him, your mom wants you to talk to him, and you don't want to be the one who takes away his independence.",
+        "sessions": [
+          "2026-06-24_Dad_wants_to_drive_again.md"
+        ]
+      },
+      {
+        "stage": "You and Marco apologized to each other, he has driven your dad to physical therapy twice a week since June, your mom finally has time to herself, and you want to thank Marco without making it weird.",
+        "sessions": [
+          "2026-08-05_My_brother_is_driving_dad_to_PT.md"
+        ]
+      },
+      {
+        "stage": "At your dad's 64th birthday, after he passed his driving evaluation, he gave a clear-spoken toast thanking you and Marco for getting him through the year, and you had to step into the garage to collect yourself.",
+        "sessions": [
+          "2026-09-14_Dad's_birthday_dinner.md"
+        ]
+      }
+    ]
+  }
+}
