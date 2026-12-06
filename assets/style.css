@@ -29,7 +29,7 @@ button:focus-visible, summary:focus-visible, textarea:focus-visible {
 .dashboard {
   --left-width: 224px;
   --right-width: 350px;
-  height: calc(100dvh - 103px); min-height: 820px;
+  height: calc(100dvh - 103px); min-height: 620px;
   display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: var(--left-width) minmax(0, 1fr) var(--right-width);
 }
 .sidebar {
@@ -132,8 +132,12 @@ button:focus-visible, summary:focus-visible, textarea:focus-visible {
 .timeline-controls { margin: 8px 0; }
 #window-label { font-size: .85rem; text-align: center; font-variant-numeric: tabular-nums; }
 #timeline-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: auto; }
-#timeline-track { display: flex; height: 28px; min-width: 100%; }
+#timeline-track { display: flex; height: 56px; min-width: 100%; }
 .time-day { flex: 1 1 0; min-width: 0; position: relative; border-bottom: 1px solid var(--line); }
+.frequency-bar {
+  position: absolute; left: 1px; right: 1px; bottom: 19px; max-height: 36px;
+  display: flex; flex-direction: column; border-radius: 3px 3px 0 0; overflow: hidden;
+}
 .month-tick {
   position: absolute; bottom: 0; left: 0; white-space: nowrap;
   font-size: .73rem; color: var(--muted);
@@ -147,13 +151,12 @@ button:focus-visible, summary:focus-visible, textarea:focus-visible {
   .sidebar-divider { display: none; }
   .sidebar.is-collapsed .sidebar-toggle { justify-content: space-between; margin: 4px 10px; }
   .sidebar.is-collapsed .sidebar-toggle span:first-child { display: inline; }
-  .map-panel { height: 730px; }
+  .map-panel { height: 650px; }
   .map-header { padding: 12px; }
   .timeline { padding-inline: 8px; }
 }
 
 
-.frequency-chart { min-width: 0; }
 .context-summary h2 { margin-bottom: 3px; }
 .context-summary p { margin-bottom: 12px; white-space: pre-wrap; }
 .domain-tooltip {

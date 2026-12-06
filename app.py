@@ -3,12 +3,10 @@ from dash import ALL, Dash, Input, Output, State, ctx, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 import dash_cytoscape as cyto
 
-from datetime import date
-
 from dataset import DATA_ROOT, load_conversation_topics, load_profile
 from graph import COLORS, STYLES, graphs
 from narrative import contextual_summary, supplied_summaries
-from timeline import frequency_chart, timeline
+from timeline import frequency_cells, timeline
 
 PROFILE_ID, GROUPS = load_profile()
 STAGES = {stage.id: stage for group in GROUPS.values() for stage in group}
@@ -275,12 +273,12 @@ def show_editor(editing, selected, _timestamp, edits):
 
 
 @app.callback(
-    Output("frequency-chart", "figure"),
-    Input("domain", "data"), Input("active-window", "data"),
+    Output("timeline-track", "children"),
+    Input("domain", "data"),
+    prevent_initial_call=True,
 )
-def show_frequency(domain, window):
-    dates = tuple(map(date.fromisoformat, window)) if window else None
-    return frequency_chart(CONVERSATIONS, [domain] if domain else list(GROUPS), dates)
+def show_frequency(domain):
+    return frequency_cells(CONVERSATIONS, domain)
 
 
 @app.callback(

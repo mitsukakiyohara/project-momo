@@ -38,7 +38,7 @@ screens stack the panels and use the same collapse controls.
   Select a stage node or use the sidebar to read its full description and
   cited chat dates. **Back to Overview** returns to **You**.
 - Scroll the timeline horizontally or use **Earlier** and **Later** to explore
-  a rolling 60-day window. **All dates** clears the window. The frequency lines
+  a rolling 60-day window. **All dates** clears the window. The daily frequency bars
   count distinct cited conversations by date and domain.
 - Within the window, the overview shows how many stages match each domain
   and dims domains with no matches. Domain graphs show any stage with at least
@@ -77,7 +77,7 @@ drafts are also temporary and are reset on reload. The stage ID convention is
 intended for this fixed snapshot of the dataset.
 
 `dataset.py` loads and validates source associations, `graph.py` specifies
-graph elements and styling, `timeline.py` builds the weekly frequency chart, and
+graph elements and styling, `timeline.py` builds the daily frequency strip, and
 `app.py` handles the Dash interface and editing.
 The browser asset `assets/graph.js` uses the single Cytoscape instance exposed
 by the pinned Dash Cytoscape version to update the graph without replacing
@@ -85,12 +85,13 @@ positions users have dragged.
 
 ## Conversation counts and summaries
 
-The frequency chart counts each file once using its single domain assignment
-in `answer_key.json` and its Markdown conversation date. Unassigned `Noise`
-chats do not belong to a domain line. Every domain uses Monday–Sunday bins,
-including zero-count weeks. Boundary weeks count only dates within the
-selected window, and hovering shows the included dates. There are 47 chats
-across the six domain lines in the full dataset.
+The frequency strip counts each conversation file once using its single
+domain assignment in `answer_key.json` and its Markdown conversation date.
+The overview stacks domain colors by day. A domain view shows only that
+domain’s conversations, with the same date positions and height scale.
+Unassigned `Noise` chats are excluded. Hover a bar for its date and counts.
+The bars share the horizontal scroll track with the timeline labels, so
+the visible dates move together and the full history stays accessible.
 
 In the overview, domain node diameter is `26 × sqrt(stage count)` in graph
 units, so positive circle areas are proportional to matching stage counts.
