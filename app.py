@@ -4,11 +4,12 @@ from dash.exceptions import PreventUpdate
 import dash_cytoscape as cyto
 
 from dataset import load_profile
-from graph import COLORS, STYLES, elements, preview
+from graph import COLORS, STYLES, graphs, preview
+from timeline import timeline
 
 PROFILE_ID, GROUPS = load_profile()
 STAGES = {stage.id: stage for group in GROUPS.values() for stage in group}
-INITIAL = next(iter(STAGES))
+OVERVIEW, DOMAINS = graphs(GROUPS)
 STORE_ID = f"momo-{PROFILE_ID}-edits-v1"
 
 app = Dash(__name__, title="Project MoMo")
@@ -50,7 +51,11 @@ def citations(stage):
 
 app.layout = html.Div([
     dcc.Store(id=STORE_ID, storage_type="session"),
-    dcc.Store(id="selected", data=INITIAL),
+    dcc.Store(id="selected"),
+    dcc.Store(id="domain"),
+    dcc.Store(id="active-window"),
+    dcc.Store(id="graph-model", data={"overview": OVERVIEW, "domains": DOMAINS}),
+    dcc.Store(id="graph-rendered"),
     dcc.Store(id="editing", data=False),
     dcc.Store(id="graph-view"),
     html.Header([
@@ -61,6 +66,7 @@ app.layout = html.Div([
     html.Main([
         html.Aside([
             html.H2("Topics"),
+            html.Button("Back to Overview", id="overview", n_clicks=0, className="btn", hidden=True),
             html.Nav(topic_buttons(), className="topic-list", **{"aria-label": "Topics"}),
             html.Div([
                 html.H3(id="stage-list-title"),
@@ -70,45 +76,48 @@ app.layout = html.Div([
         ], className="panel navigation"),
         html.Section([
             html.Div([
-                html.Div([html.H2("Memory map"), html.P("46 stages · 6 topics", className="muted")]),
+                html.Div([html.H2("Memory map"), html.P("Choose a domain to explore its stages.", id="map-caption", className="muted")]),
                 html.Div([
-                    html.Span([html.I(className="key-line"), "Next stage"]),
                     html.Span([html.I(className="key-edit"), "Edited"]),
                 ], className="legend"),
             ], className="map-header"),
             cyto.Cytoscape(
-                id="map", elements=elements(GROUPS, {}, INITIAL), stylesheet=STYLES,
+                id="map", elements=OVERVIEW, stylesheet=STYLES,
                 layout={"name": "preset", "fit": True, "padding": 24},
                 minZoom=0.14, maxZoom=2.4, boxSelectionEnabled=False,
                 style={"width": "100%", "height": "100%"},
             ),
-            html.P("Scroll to zoom · Drag the canvas to pan · Drag a node to move it",
-                   className="map-footer"),
+            html.P("No cited stages in this period.", id="empty-map", hidden=True),
+            timeline(GROUPS),
         ], className="map-panel"),
         html.Aside([
             html.H2("Stage details"),
-            html.Div(id="stage-heading", className="stage-heading"),
-            html.Section([
-                html.H3("Persona stage"),
-                html.P(id="description", className="description"),
-                html.Div([
-                    html.Label("Stage description", htmlFor="draft"),
-                    dcc.Textarea(id="draft", className="draft"),
-                    html.P("Save your changes before selecting another stage.", className="muted"),
-                ], id="editor", hidden=True),
-                html.Div([
-                    html.Button("Edit", id="edit", n_clicks=0, className="btn"),
-                    html.Button("Save", id="save", n_clicks=0, className="btn primary", hidden=True),
-                    html.Button("Cancel", id="cancel", n_clicks=0, className="btn", hidden=True),
-                    html.Button("Reset to Original", id="restore", n_clicks=0, className="btn",
-                                hidden=True),
-                ], className="actions"),
-                html.Div(id="feedback", role="status", className="feedback"),
-            ], className="description-section"),
-            html.Section([
-                html.H3("Cited conversations"),
-                html.Div(id="citations"),
-            ], className="citations"),
+            html.P("Select a memory stage to inspect it.", id="selection-help", className="muted"),
+            html.P(id="outside-window", className="window-notice", role="status"),
+            html.Div([
+                html.Div(id="stage-heading", className="stage-heading"),
+                html.Section([
+                    html.H3("Persona stage"),
+                    html.P(id="description", className="description"),
+                    html.Div([
+                        html.Label("Stage description", htmlFor="draft"),
+                        dcc.Textarea(id="draft", className="draft"),
+                        html.P("Save your changes before selecting another stage.", className="muted"),
+                    ], id="editor", hidden=True),
+                    html.Div([
+                        html.Button("Edit", id="edit", n_clicks=0, className="btn"),
+                        html.Button("Save", id="save", n_clicks=0, className="btn primary", hidden=True),
+                        html.Button("Cancel", id="cancel", n_clicks=0, className="btn", hidden=True),
+                        html.Button("Reset to Original", id="restore", n_clicks=0, className="btn",
+                                    hidden=True),
+                    ], className="actions"),
+                    html.Div(id="feedback", role="status", className="feedback"),
+                ], className="description-section"),
+                html.Section([
+                    html.H3("Cited conversations"),
+                    html.Div(id="citations"),
+                ], className="citations"),
+            ], id="stage-detail", hidden=True),
         ], className="panel inspection", **{"aria-label": "Stage details"}),
     ], className="dashboard"),
     html.Footer("Stage descriptions are constructed persona information. They do not describe a real person.",
@@ -119,61 +128,66 @@ app.layout = html.Div([
 @app.callback(
     Output("selected", "data"), Output("editing", "data"), Output(STORE_ID, "data"),
     Output("draft", "value"), Output("feedback", "children"), Output("graph-view", "data"),
+    Output("domain", "data"),
     Input("map", "tapNode"),
     Input({"type": "topic", "key": ALL}, "n_clicks"),
     Input({"type": "stage-link", "key": ALL}, "n_clicks"),
     Input("reset-view", "n_clicks"), Input("edit", "n_clicks"),
     Input("save", "n_clicks"), Input("cancel", "n_clicks"), Input("restore", "n_clicks"),
+    Input("overview", "n_clicks"),
     State("selected", "data"), State("editing", "data"), State(STORE_ID, "data"),
-    State("draft", "value"),
+    State("draft", "value"), State("domain", "data"),
     prevent_initial_call=True,
 )
-def respond(tapped, _topics, _stages, _reset, _edit, _save, _cancel, _restore,
-            selected, editing, edits, draft):
+def respond(tapped, _topics, _stages, reset, _edit, _save, _cancel, _restore, _overview,
+            selected, editing, edits, draft, domain):
     action = ctx.triggered_id
     edits = edits or {}
-    stage = STAGES[selected]
-    unchanged = (no_update,) * 6
+    stage = STAGES.get(selected)
     if action == "reset-view":
-        return (*unchanged[:5], {"action": "reset", "click": _reset})
+        return (no_update,) * 5 + (reset, no_update)
 
     target = None
-    viewport = no_update
+    next_domain = domain
     if isinstance(action, dict):
-        key = action["key"]
         if action["type"] == "topic":
-            target = GROUPS[key][0].id
-            viewport = {"action": "focus", "id": target, "click": _topics[list(GROUPS).index(key)]}
+            next_domain = action["key"]
         else:
-            target = key
-            viewport = {"action": "focus", "id": key, "click": _stages[list(STAGES).index(key)]}
+            target = action["key"]
+    elif action == "overview":
+        next_domain = None
     elif action == "map" and tapped:
-        target = tapped["data"]["id"]
-    if target in STAGES:
-        if editing and target != selected:
-            return (*unchanged[:4], "Save or cancel your draft to switch stages.", no_update)
-        if target == selected:
-            return (*unchanged[:5], viewport)
-        return target, False, no_update, "", "", viewport
+        node = tapped["data"]
+        if node["kind"] == "domain":
+            next_domain = node["topic"]
+        elif node["kind"] == "stage":
+            target = node["id"]
+
+    if next_domain != domain or (target in STAGES and target != selected):
+        if editing:
+            return no_update, no_update, no_update, no_update, "Save or cancel your draft to navigate.", no_update, no_update
+        return target, False, no_update, "", "", no_update, next_domain
+    if stage is None:
+        raise PreventUpdate
 
     if action == "edit":
-        return no_update, True, no_update, edits.get(selected, stage.text), "", no_update
+        return no_update, True, no_update, edits.get(selected, stage.text), "", no_update, no_update
     if action == "cancel":
-        return no_update, False, no_update, "", "Draft discarded.", no_update
+        return no_update, False, no_update, "", "Draft discarded.", no_update, no_update
     if action == "save" and editing:
         text = draft or ""
         if not text.strip():
-            return (*unchanged[:4], "Enter a stage description before saving.", no_update)
+            return (no_update,) * 4 + ("Enter a stage description before saving.", no_update, no_update)
         revised = dict(edits)
         if text == stage.text:
             revised.pop(selected, None)
         else:
             revised[selected] = text
-        return no_update, False, revised, "", "Stage description saved.", no_update
+        return no_update, False, revised, "", "Stage description saved.", no_update, no_update
     if action == "restore" and selected in edits and not editing:
         revised = dict(edits)
         del revised[selected]
-        return no_update, False, revised, "", "Original description restored.", no_update
+        return no_update, False, revised, "", "Original description restored.", no_update, no_update
     raise PreventUpdate
 
 
@@ -183,30 +197,34 @@ def respond(tapped, _topics, _stages, _reset, _edit, _save, _cancel, _restore,
     Output({"type": "topic", "key": ALL}, "className"),
     Output({"type": "stage-link", "key": ALL}, "className"),
     Output({"type": "stage-link", "key": ALL}, "children"),
-    Input("selected", "data"), Input(STORE_ID, "modified_timestamp"),
+    Output("stage-detail", "hidden"), Output("selection-help", "hidden"),
+    Output("overview", "hidden"), Output("map-caption", "children"),
+    Input("selected", "data"), Input("domain", "data"), Input(STORE_ID, "modified_timestamp"),
     State(STORE_ID, "data"),
 )
-def show_stage(selected, _timestamp, edits):
+def show_stage(selected, domain, _timestamp, edits):
     edits = edits or {}
-    stage = STAGES[selected]
-    date = stage.start_date
-    if stage.end_date != date:
-        date += f" – {stage.end_date}"
-    heading = [
-        html.Div([
-            html.Span(stage.topic, className="topic-chip",
-                      style={"--topic-color": COLORS[stage.topic]}),
-            html.Span("Edited", className="edit-tag") if selected in edits else None,
-        ], className="badges"),
-        html.P(f"Stage {stage.index + 1} of {len(GROUPS[stage.topic])}", className="ordinal"),
-        html.P(f"Cited chat date{'s' if stage.start_date != stage.end_date else ''} · {date}",
-               className="muted"),
-    ]
-    topic_styles = ["topic-button current" if topic == stage.topic else "topic-button"
+    stage = STAGES.get(selected)
+    heading = []
+    if stage:
+        date = stage.start_date
+        if stage.end_date != date:
+            date += f" – {stage.end_date}"
+        heading = [
+            html.Div([
+                html.Span(stage.topic, className="topic-chip",
+                          style={"--topic-color": COLORS[stage.topic]}),
+                html.Span("Edited", className="edit-tag") if selected in edits else None,
+            ], className="badges"),
+            html.P(f"Stage {stage.index + 1} of {len(GROUPS[stage.topic])}", className="ordinal"),
+            html.P(f"Cited chat date{'s' if stage.start_date != stage.end_date else ''} · {date}",
+                   className="muted"),
+        ]
+    topic_styles = ["topic-button current" if topic == domain else "topic-button"
                     for topic in GROUPS]
     stage_styles = [
         "stage-link" + (" current" if item.id == selected else "") +
-        (" off-topic" if item.topic != stage.topic else "") for item in STAGES.values()
+        (" off-topic" if item.topic != domain else "") for item in STAGES.values()
     ]
     stage_labels = [
         [
@@ -215,8 +233,10 @@ def show_stage(selected, _timestamp, edits):
             html.Span("Edited", className="mini-edit") if item.id in edits else None,
         ] for item in STAGES.values()
     ]
-    return (heading, edits.get(selected, stage.text), citations(stage), f"{stage.topic} stages",
-            topic_styles, stage_styles, stage_labels)
+    return (heading, edits.get(selected, stage.text) if stage else "",
+            citations(stage) if stage else [], f"{domain} stages" if domain else "",
+            topic_styles, stage_styles, stage_labels, not stage, bool(stage), not domain,
+            f"{domain} · Select a stage to inspect it." if domain else "Choose a domain to explore its stages.")
 
 
 @app.callback(
@@ -230,14 +250,26 @@ def show_editor(editing, selected, _timestamp, edits):
     return not editing, editing, editing, not editing, not editing, editing or selected not in (edits or {})
 
 
+@app.callback(
+    Output("outside-window", "children"),
+    Input("selected", "data"), Input("active-window", "data"),
+)
+def show_window_notice(selected, window):
+    if selected and window and not any(
+        window[0] <= chat.date <= window[1] for chat in STAGES[selected].conversations
+    ):
+        return "This stage is outside the active time window."
+
+
 app.clientside_callback(
-    """function(selected, timestamp, view, edits) {
-        window.momoGraph.update(selected, view, edits || {});
-        return window.dash_clientside.no_update;
+    """function(domain, selected, timestamp, range, reset, edits, model) {
+        globalThis.momoGraph.update(model, domain, selected, range, reset, edits || {});
+        return globalThis.dash_clientside.no_update;
     }""",
-    Output("map", "responsive"),
-    Input("selected", "data"), Input(STORE_ID, "modified_timestamp"), Input("graph-view", "data"),
-    State(STORE_ID, "data"),
+    Output("graph-rendered", "data"),
+    Input("domain", "data"), Input("selected", "data"), Input(STORE_ID, "modified_timestamp"),
+    Input("active-window", "data"), Input("graph-view", "data"),
+    State(STORE_ID, "data"), State("graph-model", "data"),
 )
 
 
