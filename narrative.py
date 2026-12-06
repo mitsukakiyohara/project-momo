@@ -77,7 +77,7 @@ def contextual_summary(groups, domain, window, edits, supplied):
             first = CLAUSES[topic][originals[0].index]
             last = CLAUSES[topic][originals[-1].index]
             phrase = first if first == last else f"{first} and {last}"
-            clauses.append(f"In {topic.lower()}, the stages describe you as {phrase}.")
+            clauses.append(f"In {topic.lower()}, you are {phrase}.")
     if clauses:
         if domain and len(visible[domain]) == 1 and not revised:
             paragraphs.append("Only one stage supports this period’s summary. " + clauses[0])
