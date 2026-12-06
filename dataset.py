@@ -74,3 +74,18 @@ def load_profile(root=DATA_ROOT):
             raise ValueError(f"Stage count mismatch in {topic}.")
         groups[topic] = stages
     return profile_id, groups
+
+
+def load_conversation_topics(root=DATA_ROOT):
+    """Index chats by their source date and single assigned domain."""
+    from collections import defaultdict
+    from datetime import date
+
+    provenance = json.loads((root / "answer_key.json").read_text(encoding="utf-8"))
+    chats = root / "seed_chats" / provenance["user_id"] / "extracted-markdowns"
+    by_day = defaultdict(list)
+    for filename, topic in provenance["session_topics"].items():
+        if topic != "Noise":
+            day = date.fromisoformat(read_conversation(chats / filename).date)
+            by_day[day].append(topic)
+    return dict(by_day)

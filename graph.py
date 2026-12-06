@@ -31,8 +31,8 @@ def preview(text):
     return " ".join(words[:6]) + ("…" if len(words) > 6 else "")
 
 
-def spoke(node_id, kind, label, color, index, count, radius, **metadata):
-    angle = -pi / 2 + 2 * pi * index / count
+def spoke(node_id, kind, label, color, index, slots, radius, **metadata):
+    angle = -pi / 2 + 2 * pi * index / slots
     return {
         "data": dict(id=node_id, kind=kind, label=label, color=color, **metadata),
         "position": {"x": radius * cos(angle), "y": radius * sin(angle)},
@@ -54,7 +54,7 @@ def graphs(groups):
         color = COLORS[topic]
         domain_id = f"domain:{topic}"
         overview.extend([
-            spoke(domain_id, "domain", topic, color, index, len(groups), 154, topic=topic),
+            spoke(domain_id, "domain", topic, color, index, len(groups), 154, topic=topic, count=len(stages), diameter=26 * len(stages) ** 0.5),
             edge("you", domain_id),
         ])
         hub = f"hub:{topic}"
@@ -78,6 +78,7 @@ STYLES = [
         "text-margin-y": 7, "text-wrap": "wrap", "text-max-width": 102,
         "border-color": "#fff", "border-width": 2,
     }},
+    {"selector": ".domain", "style": {"width": "data(diameter)", "height": "data(diameter)"}},
     {"selector": ".hub", "style": {
         "width": 86, "height": 86, "font-size": 13, "text-valign": "center", "color": "#fff",
         "text-margin-y": 0,
