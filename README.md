@@ -1,4 +1,4 @@
-# Project MoMo
+# Project Momo
 
 A local Dash and Dash Cytoscape prototype for inspecting and revising how a
 system represents a user. It uses the supplied synthetic persona, syn-001.

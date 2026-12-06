@@ -1,4 +1,4 @@
-"""Project MoMo's local Dash dashboard."""
+"""Project Momo's local Dash dashboard."""
 from dash import ALL, Dash, Input, Output, State, ctx, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 import dash_cytoscape as cyto
@@ -15,7 +15,7 @@ CONVERSATIONS = load_conversation_topics()
 SUPPLIED = supplied_summaries(DATA_ROOT)
 STORE_ID = f"momo-{PROFILE_ID}-edits-v1"
 
-app = Dash(__name__, title="Project MoMo")
+app = Dash(__name__, title="Project Momo")
 
 
 def topic_buttons():
@@ -81,7 +81,7 @@ app.layout = html.Div([
     dcc.Store(id="graph-view"),
     html.Header([
         html.Div([html.Span(className="brand-mark", **{"aria-hidden": "true"}),
-                  html.H1("Project MoMo")], className="brand"),
+                  html.H1("Project Momo")], className="brand"),
         html.Div("Synthetic dataset", className="dataset-tag"),
     ], className="topbar"),
     html.Main([

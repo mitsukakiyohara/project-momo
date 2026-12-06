@@ -41,7 +41,7 @@ def timeline(conversations):
     return html.Section([
         html.Div([
             html.Div([
-                html.H3("Cited conversation frequency"),
+                html.H3("Conversation frequency"),
                 html.P("Scroll across dates to explore a 60-day window.", className="muted"),
             ]),
             html.Button("All dates", id="all-dates", className="btn", n_clicks=0),
