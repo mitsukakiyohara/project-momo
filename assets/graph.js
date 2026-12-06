@@ -1,52 +1,121 @@
-/* Dash Cytoscape 1.0.2 exposes its single graph instance as window.cy.
- * Update labels/classes in place so saved edits preserve dragged positions.
- */
+/* Dash Cytoscape 1.0.2 exposes its graph instance as window.cy. */
 window.momoGraph = {
+    domain: undefined,
+    reset: null,
     pending: null,
-    lastView: null,
+    positions: new Map(),
 
-    update(selected, view, edits) {
-        const refresh = () => {
+    update(model, domain, selected, range, reset, edits) {
+        domain = domain || null;
+        const render = () => {
             const cy = window.cy;
-            if (!cy || !cy.nodes(".stage").length) {
-                this.pending = setTimeout(refresh, 50);
+            if (!cy || !cy.container()) {
+                this.pending = setTimeout(render, 50);
                 return;
             }
+
+            const definitions = domain ? model.domains[domain] : model.overview;
+            const matches = (node) => !range || node.data.dates.some(
+                (date) => range[0] <= date && date <= range[1]
+            );
+            const notes = document.getElementById("empty-map");
+            if (notes) {
+                notes.hidden = !domain || definitions.some(
+                    (node) => node.data.kind === "stage" && matches(node)
+                );
+            }
+            const changedDomain = this.domain !== domain;
+            const resetView = this.reset !== reset && reset != null;
+            this.domain = domain;
+            this.reset = reset;
+
+            const wanted = new Set(definitions.filter((item) =>
+                item.data.kind === "stage" && matches(item)
+            ).map((item) => item.data.id));
+
             cy.batch(() => {
-                cy.nodes(".stage").forEach((node) => {
-                    const id = node.id();
-                    if (node.scratch("_originalLabel") === undefined) {
-                        node.scratch("_originalLabel", node.data("label"));
+                if (changedDomain) {
+                    cy.nodes().forEach((node) => this.positions.set(node.id(), {...node.position()}));
+                    cy.elements().remove();
+                }
+                if (resetView) {
+                    definitions.forEach((item) => this.positions.delete(item.data.id));
+                }
+
+                for (const item of definitions) {
+                    const data = item.data;
+                    const id = data.id;
+                    const filtered = domain && (data.kind === "stage" || data.target);
+                    const show = !filtered || wanted.has(data.target || id);
+                    let element = cy.getElementById(id);
+                    if (!show) {
+                        if (element.length && !element.hasClass("outside")) {
+                            element.addClass("outside");
+                            setTimeout(() => {
+                                if (!element.removed() && element.hasClass("outside")) {
+                                    if (element.isNode()) {
+                                        this.positions.set(id, {...element.position()});
+                                    }
+                                    element.remove();
+                                }
+                            }, reducedMotion.matches ? 0 : fadeDuration);
+                        }
+                        continue;
                     }
-                    const changed = Object.hasOwn(edits, id);
-                    const words = changed ? edits[id].trim().split(/\s+/u) : [];
-                    const label = changed
-                        ? words.slice(0, 6).join(" ") + (words.length > 6 ? "…" : "")
-                        : node.scratch("_originalLabel");
-                    node.data("label", label);
-                    node.toggleClass("edited", changed);
-                    node.toggleClass("active", id === selected);
-                });
-            });
-            if (!view || view === this.lastView) return;
-            this.lastView = view;
-            if (view.action === "reset") {
-                cy.batch(() => cy.nodes(".stage").positions((node) => node.data("home")));
-                cy.fit(cy.elements(), 24);
-            } else {
-                const node = cy.getElementById(view.id);
-                if (node.length) {
-                    cy.zoom(Math.max(cy.zoom(), 0.75));
-                    cy.center(node);
-                    const pan = cy.pan();
-                    // Keep more of the remaining lane in view when opening its early stages.
-                    if (node.data("home").x < 288) {
-                        cy.pan({x: pan.x - cy.width() / 4, y: pan.y});
+                    if (!element.length) {
+                        element = cy.add({
+                            ...item,
+                            data: {...data},
+                            position: item.position && {...(this.positions.get(id) || item.position)},
+                        });
+                        if (!changedDomain && !reducedMotion.matches) {
+                            element.addClass("outside");
+                            requestAnimationFrame(() => element.removeClass("outside"));
+                        }
+                    } else {
+                        element.removeClass("outside");
+                    }
+                    if (resetView && element.isNode()) element.position(item.position);
+                    if (data.kind === "domain") {
+                        const count = model.domains[data.topic].filter(
+                            (stage) => stage.data.kind === "stage" && matches(stage)
+                        ).length;
+                        element.toggleClass("dim", count === 0);
+                        element.data("label", range ? `${data.label} (${count})` : data.label);
+                    }
+                    if (data.kind === "stage") {
+                        const changed = Object.hasOwn(edits, id);
+                        element.toggleClass("active", id === selected);
+                        element.toggleClass("edited", changed);
+                        element.data("label", changed ? revisedLabel(edits[id]) : data.label);
                     }
                 }
+            });
+            // Domain edges are added after their nodes, so set their emphasis after the batch.
+            if (!domain) {
+                cy.edges().forEach((line) => line.toggleClass("dim", line.target().hasClass("dim")));
+            }
+            if (changedDomain || resetView) {
+                cy.resize();
+                // Fit the complete radius even if only one stage is visible.
+                const radius = domain ? 244 : 223;
+                const zoom = Math.min(cy.width(), cy.height()) / (radius * 2);
+                cy.viewport({zoom, pan: {x: cy.width() / 2, y: cy.height() / 2}});
             }
         };
         clearTimeout(this.pending);
-        refresh();
-    }
+        render();
+    },
 };
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const fadeDuration = 160;
+const filler = new Set("a an and are as at be been but by for from had has have i in is it me my of on or our so that the their them there they this to was we were when with you your yours".split(" "));
+
+function revisedLabel(text) {
+    const words = text.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) || [];
+    const meaningful = words.filter((word) => !filler.has(word.toLowerCase()));
+    const chosen = meaningful.length >= 2 ? meaningful.slice(0, 3) : words.slice(0, 2);
+    if (chosen.length === 1) chosen.push("Stage");
+    return chosen.map((word) => word[0].toUpperCase() + word.slice(1)).join(" ") || "Edited Stage";
+}

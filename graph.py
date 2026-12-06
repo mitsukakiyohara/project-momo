@@ -1,7 +1,28 @@
-"""Build the fixed topic lanes and their ordered stage links."""
+"""Radial positions and display-only labels for the synthetic persona."""
+from hashlib import sha256
+from math import cos, pi, sin
+
 COLORS = {
     "Health": "#b0446c", "Work": "#3465b7", "Family": "#147b64",
     "Relationships": "#7855a4", "Finance": "#976019", "Hobbies": "#177583",
+}
+
+# Curated in source stage order. These labels are presentation data.
+LABELS = {
+    "Health": ("Prediabetes Result", "Shift Insomnia", "Night Panic Symptoms",
+               "Prediabetes Symptoms", "Diabetes Diagnosis", "Metformin Side Effects",
+               "Starting Video Therapy", "Lower Morning Sugars", "A1C Improvement", "Stress Setback"),
+    "Work": ("Sous Chef", "Kitchen Manager", "Staffing Shortage", "Covering Brunch Shifts",
+             "Mondays Off", "Instructor Opportunity", "Knife Skills Demo", "College Job Offer",
+             "Giving Notice", "First Teaching Week"),
+    "Family": ("Christmas Eve Dinner", "Dad's Stroke", "Inpatient Rehab", "Rehab At Home",
+               "Argument With Marco", "Dad's Driving", "Sharing Caregiving", "Dad's Birthday Toast"),
+    "Relationships": ("Moving In Together", "Work At Home", "Feeling Like Roommates",
+                      "Best Man Invitation", "Phone Free Sundays", "Wedding Speech", "Marriage And Money"),
+    "Finance": ("Credit Card Debt", "Rehab Bills", "Test Strip Costs", "Marco's Loan",
+                "College Offer Budget", "Emergency Fund Plan"),
+    "Hobbies": ("Sourdough Starter", "Lost Starter", "Fishing With Dad",
+                "Rye Sourdough", "Family Fishing Trip"),
 }
 
 
@@ -10,67 +31,67 @@ def preview(text):
     return " ".join(words[:6]) + ("…" if len(words) > 6 else "")
 
 
-def elements(groups, edits, selected):
-    result = []
-    for row, (topic, stages) in enumerate(groups.items()):
+def spoke(node_id, kind, label, color, index, count, radius, **metadata):
+    angle = -pi / 2 + 2 * pi * index / count
+    return {
+        "data": dict(id=node_id, kind=kind, label=label, color=color, **metadata),
+        "position": {"x": radius * cos(angle), "y": radius * sin(angle)},
+        "classes": kind,
+        "selectable": False,
+        "grabbable": kind != "hub",
+    }
+
+
+def edge(hub, node):
+    return {"data": {"id": f"edge:{node}", "source": hub, "target": node},
+            "selectable": False}
+
+
+def graphs(groups):
+    overview = [spoke("you", "hub", "You", "#274864", 0, 1, 0)]
+    domains = {}
+    for index, (topic, stages) in enumerate(groups.items()):
         color = COLORS[topic]
-        result.append({
-            "data": {"id": f"lane-{topic}", "label": topic, "color": color},
-            "classes": "lane", "selectable": False, "grabbable": False,
-        })
-        for stage in stages:
-            position = {"x": stage.index * 144, "y": row * 144}
-            edited = stage.id in edits
-            classes = ["stage"]
-            if edited:
-                classes.append("edited")
-            if selected == stage.id:
-                classes.append("active")
-            result.append({
-                "data": {
-                    "id": stage.id, "parent": f"lane-{topic}", "color": color,
-                    "label": preview(edits.get(stage.id, stage.text)),
-                    "home": position,
-                },
-                "position": position, "classes": " ".join(classes), "selectable": False,
-            })
-            if stage.index:
-                previous = stages[stage.index - 1]
-                result.append({
-                    "data": {"id": f"next:{stage.id}", "source": previous.id, "target": stage.id},
-                    "selectable": False,
-                })
-    return result
+        domain_id = f"domain:{topic}"
+        overview.extend([
+            spoke(domain_id, "domain", topic, color, index, len(groups), 154, topic=topic),
+            edge("you", domain_id),
+        ])
+        hub = f"hub:{topic}"
+        domain = [spoke(hub, "hub", topic, color, 0, 1, 0)]
+        # Stable slots independent of the active window and unrelated to stage chronology.
+        ordered = sorted(stages, key=lambda stage: sha256(stage.id.encode()).digest())
+        for slot, stage in enumerate(ordered):
+            domain.extend([
+                spoke(stage.id, "stage", LABELS[topic][stage.index], color, slot, len(stages), 176,
+                      dates=sorted({chat.date for chat in stage.conversations})),
+                edge(hub, stage.id),
+            ])
+        domains[topic] = domain
+    return overview, domains
 
 
 STYLES = [
-    {"selector": ".lane", "style": {
-        "label": "data(label)", "color": "data(color)", "font-size": 22,
-        "font-weight": 700, "text-valign": "top", "text-halign": "center",
-        "text-margin-y": 11,
-        "min-width": 1350, "min-width-bias-left": "0%", "min-width-bias-right": "100%",
-        "background-color": "#edf2f4", "background-opacity": 0.78,
-        "border-width": 1, "border-color": "#dce4e9", "shape": "round-rectangle",
-        "padding": 19,
+    {"selector": "node", "style": {
+        "width": 42, "height": 42, "background-color": "data(color)", "label": "data(label)",
+        "font-size": 15, "font-weight": 650, "color": "#20334b", "text-valign": "bottom",
+        "text-margin-y": 7, "text-wrap": "wrap", "text-max-width": 102,
+        "border-color": "#fff", "border-width": 2,
     }},
-    {"selector": ".stage", "style": {
-        "width": 28, "height": 28, "background-color": "data(color)",
-        "label": "data(label)", "font-size": 15, "font-weight": 500,
-        "min-zoomed-font-size": 7,
-        "color": "#273751", "text-valign": "bottom", "text-margin-y": 6,
-        "text-wrap": "wrap", "text-max-width": 125,
-        "border-width": 2, "border-color": "#ffffff",
+    {"selector": ".hub", "style": {
+        "width": 86, "height": 86, "font-size": 13, "text-valign": "center", "color": "#fff",
+        "text-margin-y": 0,
     }},
-    {"selector": ".stage.active", "style": {
+    {"selector": ".active", "style": {
         "underlay-color": "#203957", "underlay-opacity": 0.38, "underlay-padding": 7,
-        "font-weight": 700,
     }},
-    {"selector": ".stage.edited", "style": {
+    {"selector": ".edited", "style": {
         "border-color": "#152b49", "border-style": "dashed", "border-width": 3,
     }},
-    {"selector": "edge", "style": {
-        "curve-style": "straight", "width": 2, "line-color": "#8496aa",
-        "target-arrow-color": "#8496aa", "target-arrow-shape": "triangle",
-        "arrow-scale": 1.25,
+    {"selector": "edge", "style": {"width": 2, "line-color": "#a0afbd", "curve-style": "straight"}},
+    {"selector": "node, edge", "style": {
+        "transition-property": "opacity", "transition-duration": "160ms",
     }},
+    {"selector": ".dim", "style": {"opacity": 0.32}},
+    {"selector": ".outside", "style": {"opacity": 0, "events": "no"}},
 ]
