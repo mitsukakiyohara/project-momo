@@ -25,6 +25,8 @@ window.momoGraph = {
                 );
             }
             const changedDomain = this.domain !== domain;
+            bindDomainTooltip(cy);
+            if (changedDomain) hideDomainTooltip();
             const resetView = this.reset !== reset && reset != null;
             this.domain = domain;
             this.reset = reset;
@@ -81,7 +83,9 @@ window.momoGraph = {
                             (stage) => stage.data.kind === "stage" && matches(stage)
                         ).length;
                         element.toggleClass("dim", count === 0);
-                        element.data("label", range ? `${data.label} (${count})` : data.label);
+                        // Circle area is proportional for positive counts; zero uses a small marker.
+                        element.data({count, diameter: count ? 26 * Math.sqrt(count) : 18});
+                        if (hoveredDomain === id) showDomainTooltip(element);
                     }
                     if (data.kind === "stage") {
                         const changed = Object.hasOwn(edits, id);
@@ -118,4 +122,34 @@ function revisedLabel(text) {
     const chosen = meaningful.length >= 2 ? meaningful.slice(0, 3) : words.slice(0, 2);
     if (chosen.length === 1) chosen.push("Stage");
     return chosen.map((word) => word[0].toUpperCase() + word.slice(1)).join(" ") || "Edited Stage";
+}
+
+let hoveredDomain = null;
+
+function hideDomainTooltip() {
+    hoveredDomain = null;
+    document.getElementById("domain-tooltip").hidden = true;
+}
+
+function showDomainTooltip(node) {
+    const tip = document.getElementById("domain-tooltip");
+    const count = node.data("count");
+    tip.textContent = `${node.data("topic")} · ${count} memory ${count === 1 ? "stage" : "stages"}`;
+    const origin = node.cy().container().getBoundingClientRect();
+    const point = node.renderedPosition();
+    tip.hidden = false;
+    tip.style.left = `${Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6,
+        origin.left + point.x - tip.offsetWidth / 2))}px`;
+    tip.style.top = `${Math.max(6, origin.top + point.y - node.renderedHeight() / 2 - tip.offsetHeight - 6)}px`;
+}
+
+function bindDomainTooltip(cy) {
+    if (cy.scratch("_domainTooltip")) return;
+    cy.scratch("_domainTooltip", true);
+    cy.on("mouseover", ".domain", ({target}) => {
+        hoveredDomain = target.id();
+        showDomainTooltip(target);
+    });
+    cy.on("mouseout", ".domain", hideDomainTooltip);
+    cy.on("pan zoom resize grab", hideDomainTooltip);
 }

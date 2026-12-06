@@ -3,13 +3,18 @@ from dash import ALL, Dash, Input, Output, State, ctx, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 import dash_cytoscape as cyto
 
-from dataset import load_profile
+from datetime import date
+
+from dataset import DATA_ROOT, load_conversation_topics, load_profile
 from graph import COLORS, STYLES, graphs
-from timeline import timeline
+from narrative import contextual_summary, supplied_summaries
+from timeline import frequency_chart, timeline
 
 PROFILE_ID, GROUPS = load_profile()
 STAGES = {stage.id: stage for group in GROUPS.values() for stage in group}
 OVERVIEW, DOMAINS = graphs(GROUPS)
+CONVERSATIONS = load_conversation_topics()
+SUPPLIED = supplied_summaries(DATA_ROOT)
 STORE_ID = f"momo-{PROFILE_ID}-edits-v1"
 
 app = Dash(__name__, title="Project MoMo")
@@ -106,12 +111,14 @@ app.layout = html.Div([
                 style={"width": "100%", "height": "100%"},
             ),
             html.P("No cited stages in this period.", id="empty-map", hidden=True),
-            timeline(GROUPS),
+            html.Div(id="domain-tooltip", role="tooltip", hidden=True, className="domain-tooltip"),
+            timeline(CONVERSATIONS),
         ], className="map-panel"),
-        sidebar("right", "Stage details", [
-            html.P("Select a memory stage to inspect it.", id="selection-help", className="muted"),
+        sidebar("right", "Memory context", [
+            html.Section(id="context-summary", className="context-summary"),
             html.P(id="outside-window", className="window-notice", role="status"),
             html.Div([
+                html.Button("Back to Domain Summary", id="summary-back", n_clicks=0, className="btn"),
                 html.Div(id="stage-heading", className="stage-heading"),
                 html.Section([
                     html.H3("Persona stage"),
@@ -151,12 +158,12 @@ app.layout = html.Div([
     Input({"type": "stage-link", "key": ALL}, "n_clicks"),
     Input("reset-view", "n_clicks"), Input("edit", "n_clicks"),
     Input("save", "n_clicks"), Input("cancel", "n_clicks"), Input("restore", "n_clicks"),
-    Input("overview", "n_clicks"),
+    Input("overview", "n_clicks"), Input("summary-back", "n_clicks"),
     State("selected", "data"), State("editing", "data"), State(STORE_ID, "data"),
     State("draft", "value"), State("domain", "data"),
     prevent_initial_call=True,
 )
-def respond(tapped, _topics, _stages, reset, _edit, _save, _cancel, _restore, _overview,
+def respond(tapped, _topics, _stages, reset, _edit, _save, _cancel, _restore, _overview, _summary_back,
             selected, editing, edits, draft, domain):
     action = ctx.triggered_id
     edits = edits or {}
@@ -180,7 +187,7 @@ def respond(tapped, _topics, _stages, reset, _edit, _save, _cancel, _restore, _o
         elif node["kind"] == "stage":
             target = node["id"]
 
-    if next_domain != domain or (target in STAGES and target != selected):
+    if next_domain != domain or (target in STAGES and target != selected) or action == "summary-back":
         if editing:
             return no_update, no_update, no_update, no_update, "Save or cancel your draft to navigate.", no_update, no_update
         return target, False, no_update, "", "", no_update, next_domain
@@ -214,7 +221,7 @@ def respond(tapped, _topics, _stages, reset, _edit, _save, _cancel, _restore, _o
     Output({"type": "topic", "key": ALL}, "className"),
     Output({"type": "stage-link", "key": ALL}, "className"),
     Output({"type": "stage-link", "key": ALL}, "children"),
-    Output("stage-detail", "hidden"), Output("selection-help", "hidden"),
+    Output("stage-detail", "hidden"), Output("context-summary", "hidden"),
     Output("overview", "hidden"), Output("map-caption", "children"),
     Input("selected", "data"), Input("domain", "data"), Input(STORE_ID, "modified_timestamp"),
     State(STORE_ID, "data"),
@@ -265,6 +272,29 @@ def show_stage(selected, domain, _timestamp, edits):
 )
 def show_editor(editing, selected, _timestamp, edits):
     return not editing, editing, editing, not editing, not editing, editing or selected not in (edits or {})
+
+
+@app.callback(
+    Output("frequency-chart", "figure"),
+    Input("domain", "data"), Input("active-window", "data"),
+)
+def show_frequency(domain, window):
+    dates = tuple(map(date.fromisoformat, window)) if window else None
+    return frequency_chart(CONVERSATIONS, [domain] if domain else list(GROUPS), dates)
+
+
+@app.callback(
+    Output("context-summary", "children"),
+    Input("domain", "data"), Input("active-window", "data"),
+    Input(STORE_ID, "modified_timestamp"), State(STORE_ID, "data"),
+)
+def show_summary(domain, window, _timestamp, edits):
+    source, paragraphs = contextual_summary(GROUPS, domain, window, edits or {}, SUPPLIED)
+    return [
+        html.H2(f"{domain} summary" if domain else "Overall persona summary"),
+        html.P(source, className="muted"),
+        *(html.P(paragraph) for paragraph in paragraphs),
+    ]
 
 
 @app.callback(
