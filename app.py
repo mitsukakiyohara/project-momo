@@ -4,7 +4,7 @@ from dash.exceptions import PreventUpdate
 import dash_cytoscape as cyto
 
 from dataset import load_profile
-from graph import COLORS, STYLES, graphs, preview
+from graph import COLORS, STYLES, graphs
 from timeline import timeline
 
 PROFILE_ID, GROUPS = load_profile()
@@ -30,7 +30,7 @@ def stage_buttons():
     return [
         html.Button([
             html.Span(f"{stage.index + 1:02d}", className="stage-number"),
-            html.Span(preview(stage.text), className="stage-preview"),
+            html.Span(stage.text, className="stage-preview"),
         ], id={"type": "stage-link", "key": stage.id}, n_clicks=0, className="stage-link")
         for stage in STAGES.values()
     ]
@@ -49,6 +49,24 @@ def citations(stage):
     ]
 
 
+def sidebar(side, title, children, minimum, maximum, initial):
+    """Keep the sidebar content mounted while its outer panel changes size."""
+    return html.Aside([
+        html.Button([
+            html.Span(title),
+            html.Span("−", className="sidebar-toggle-icon", **{"aria-hidden": "true"}),
+        ], type="button", id=f"{side}-sidebar-toggle", className="sidebar-toggle",
+            **{"aria-controls": f"{side}-sidebar-content", "aria-expanded": "true"}),
+        html.Div(children, id=f"{side}-sidebar-content", className="sidebar-content"),
+        html.Div(id=f"{side}-sidebar-divider", className="sidebar-divider", role="separator",
+                 tabIndex=0, **{"aria-label": f"Resize {title.lower()} sidebar",
+                                "aria-controls": f"{side}-sidebar",
+                                "aria-orientation": "vertical", "aria-valuemin": minimum,
+                                "aria-valuemax": maximum, "aria-valuenow": initial}),
+    ], id=f"{side}-sidebar", className=f"sidebar sidebar-{side}",
+        **{"aria-label": title, "data-min": minimum, "data-max": maximum, "data-width": initial})
+
+
 app.layout = html.Div([
     dcc.Store(id=STORE_ID, storage_type="session"),
     dcc.Store(id="selected"),
@@ -64,8 +82,7 @@ app.layout = html.Div([
         html.Div("Synthetic dataset", className="dataset-tag"),
     ], className="topbar"),
     html.Main([
-        html.Aside([
-            html.H2("Topics"),
+        sidebar("left", "Topics", [
             html.Button("Back to Overview", id="overview", n_clicks=0, className="btn", hidden=True),
             html.Nav(topic_buttons(), className="topic-list", **{"aria-label": "Topics"}),
             html.Div([
@@ -73,7 +90,7 @@ app.layout = html.Div([
                 html.Nav(stage_buttons(), className="stage-list", **{"aria-label": "Stages"}),
             ], className="stage-navigation"),
             html.Button("Reset layout & zoom", id="reset-view", n_clicks=0, className="btn"),
-        ], className="panel navigation"),
+        ], minimum=165, maximum=380, initial=224),
         html.Section([
             html.Div([
                 html.Div([html.H2("Memory map"), html.P("Choose a domain to explore its stages.", id="map-caption", className="muted")]),
@@ -84,14 +101,14 @@ app.layout = html.Div([
             cyto.Cytoscape(
                 id="map", elements=OVERVIEW, stylesheet=STYLES,
                 layout={"name": "preset", "fit": True, "padding": 24},
+                autoRefreshLayout=False,
                 minZoom=0.14, maxZoom=2.4, boxSelectionEnabled=False,
                 style={"width": "100%", "height": "100%"},
             ),
             html.P("No cited stages in this period.", id="empty-map", hidden=True),
             timeline(GROUPS),
         ], className="map-panel"),
-        html.Aside([
-            html.H2("Stage details"),
+        sidebar("right", "Stage details", [
             html.P("Select a memory stage to inspect it.", id="selection-help", className="muted"),
             html.P(id="outside-window", className="window-notice", role="status"),
             html.Div([
@@ -118,8 +135,8 @@ app.layout = html.Div([
                     html.Div(id="citations"),
                 ], className="citations"),
             ], id="stage-detail", hidden=True),
-        ], className="panel inspection", **{"aria-label": "Stage details"}),
-    ], className="dashboard"),
+        ], minimum=240, maximum=560, initial=350),
+    ], id="dashboard", className="dashboard"),
     html.Footer("Stage descriptions are constructed persona information. They do not describe a real person.",
                 className="footbar"),
 ])
@@ -229,7 +246,7 @@ def show_stage(selected, domain, _timestamp, edits):
     stage_labels = [
         [
             html.Span(f"{item.index + 1:02d}", className="stage-number"),
-            html.Span(preview(edits.get(item.id, item.text)), className="stage-preview"),
+            html.Span(edits.get(item.id, item.text), className="stage-preview"),
             html.Span("Edited", className="mini-edit") if item.id in edits else None,
         ] for item in STAGES.values()
     ]

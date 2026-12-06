@@ -24,6 +24,14 @@ Open <http://127.0.0.1:8050/>. Press Ctrl+C in the terminal to stop the server.
 Once dependencies are installed, the application runs locally without an
 internet connection.
 
+## Sidebar layout
+
+Drag either sidebar’s inner edge to change its width. From the keyboard,
+focus the divider and use the arrow keys, or use Home and End to reach its
+current limits. Select **Topics** or **Stage details** to collapse or expand
+that sidebar. The panels keep their widths while you navigate. Narrow
+screens stack the panels and use the same collapse controls.
+
 ## Explore and edit
 
 - Choose one of the six domains around **You** to open its memory graph.
