@@ -106,3 +106,33 @@ domain, plus verbatim text from visible saved revisions. These are selective
 summaries rather than exhaustive accounts. A window with no matching stages
 shows an insufficient-information message. No external model call is used.
 Select **Back to Domain Summary** from a stage to return to the narrative.
+
+## People profiles
+
+The People panel follows the selected domain and timeline window, including
+when a stage is open. These are derived profiles for the supplied synthetic
+persona. The dataset has a prose relationship table, names in chat and
+stage text, and stage-to-chat citations. It has no structured person
+records or person-to-conversation links.
+
+`people.py` keeps a separate, persona-specific roster based on the prose
+table plus Priya, who is explicitly named in the wedding data. Case-insensitive
+whole-name matching uses a handful of documented aliases for recurring
+references like “my dad.” It skips pronouns and ambiguous roles such as
+“my doctor,” and it cannot discover new names or distinguish two people
+who share the same matched name. Indirect references may be missed.
+
+Counts include each cited chat once per person when at least one **User**
+message matches a name or alias. They do not measure real-world interactions.
+Each match retains the chat filename, date, title, domain and first matching
+excerpt. Weekly bars use Monday-based bins clipped to the selected dates.
+Chat and stage evidence are separate. A stage that crosses the window
+boundary contributes only its matching in-window chats until all its source
+dates are in scope. A person may consequently have stage evidence but zero
+counted chats.
+
+The card describes recent matching chat contexts and shows a labeled stage
+excerpt when available. A matching saved revision takes precedence over the
+original stage text and never changes the chat counts. This is an extractive
+summary of available evidence, with no external model or inferred personality
+traits. The panel explains when mentions or stage evidence are insufficient.

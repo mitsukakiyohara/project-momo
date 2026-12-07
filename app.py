@@ -6,6 +6,7 @@ import dash_cytoscape as cyto
 from dataset import DATA_ROOT, load_conversation_topics, load_profile
 from graph import COLORS, STYLES, graphs
 from narrative import contextual_summary, supplied_summaries
+from people import index_mentions, people_panel, profile_card, profiles_in_view
 from timeline import frequency_cells, timeline
 
 PROFILE_ID, GROUPS = load_profile()
@@ -13,6 +14,8 @@ STAGES = {stage.id: stage for group in GROUPS.values() for stage in group}
 OVERVIEW, DOMAINS = graphs(GROUPS)
 CONVERSATIONS = load_conversation_topics()
 SUPPLIED = supplied_summaries(DATA_ROOT)
+PERSON_MENTIONS = index_mentions(GROUPS)
+HISTORY_DATES = min(CONVERSATIONS).isoformat(), max(CONVERSATIONS).isoformat()
 STORE_ID = f"momo-{PROFILE_ID}-edits-v1"
 
 app = Dash(__name__, title="Project Momo")
@@ -113,6 +116,7 @@ app.layout = html.Div([
             timeline(CONVERSATIONS),
         ], className="map-panel"),
         sidebar("right", "Memory context", [
+            html.A("People profiles", href="#people-panel", className="people-shortcut"),
             html.Section(id="context-summary", className="context-summary"),
             html.P(id="outside-window", className="window-notice", role="status"),
             html.Div([
@@ -140,6 +144,7 @@ app.layout = html.Div([
                     html.Div(id="citations"),
                 ], className="citations"),
             ], id="stage-detail", hidden=True),
+            people_panel(),
         ], minimum=240, maximum=560, initial=350),
     ], id="dashboard", className="dashboard"),
     html.Footer("Stage descriptions are constructed persona information. They do not describe a real person.",
@@ -293,6 +298,35 @@ def show_summary(domain, window, _timestamp, edits):
         html.P(source, className="muted"),
         *(html.P(paragraph) for paragraph in paragraphs),
     ]
+
+
+@app.callback(
+    Output("person-choice", "options"), Output("person-choice", "value"),
+    Output("people-choice-wrap", "hidden"), Output("people-scope", "children"),
+    Input("domain", "data"), Input("active-window", "data"),
+    Input(STORE_ID, "modified_timestamp"),
+    State(STORE_ID, "data"), State("person-choice", "value"),
+)
+def show_people(domain, window, _timestamp, edits, person):
+    profiles = profiles_in_view(GROUPS, PERSON_MENTIONS, domain, window, edits or {})
+    names = sorted(profiles, key=str.casefold)
+    scope = f"{domain or 'All domains'} · " + (" to ".join(window) if window else "All dates")
+    return names, person if person in profiles else None, not names, scope
+
+
+@app.callback(
+    Output("person-card", "children"),
+    Input("person-choice", "value"), Input("domain", "data"), Input("active-window", "data"),
+    Input(STORE_ID, "modified_timestamp"), State(STORE_ID, "data"),
+)
+def show_person(person, domain, window, _timestamp, edits):
+    profiles = profiles_in_view(GROUPS, PERSON_MENTIONS, domain, window, edits or {})
+    if person in profiles:
+        return profile_card(person, profiles[person], window or HISTORY_DATES)
+    message = "Choose a person to inspect their mentions." if profiles else (
+        "No matching people in this view. There isn’t enough evidence to show a profile."
+    )
+    return html.P(message, className="muted")
 
 
 @app.callback(
